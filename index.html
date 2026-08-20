@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورها و اكسب - النظام المعتمد</title>
+    <style>
+        :root {
+            --primary-color: #1b5e20;
+            --accent-color: #fbc02d;
+            --bg-color: #f0f4f1;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+
+        .logo-container h1 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: var(--primary-color);
+            padding: 10px;
+            gap: 8px;
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        nav button.active, nav button:hover {
+            background-color: white;
+            color: var(--primary-color);
+            border-color: white;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .view-section {
+            display: none;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .digital-card {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(27, 94, 32, 0.3);
+            border: 2px solid var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .digital-card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .digital-card .card-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .digital-card .qr-code {
+            background: white;
+            padding: 6px;
+            border-radius: 8px;
+            width: 80px;
+            height: 80px;
+        }
+
+        .points-box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .points-box h2 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #144718;
+        }
+
+        .partner-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .partner-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            background: #fafafa;
+        }
+
+        .partner-card h4 {
+            margin: 8px 0 4px 0;
+            color: var(--primary-color);
+        }
+
+        .partner-card span {
+            font-size: 0.8rem;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .partner-card p {
+            font-size: 0.85rem;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        .list-group {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .list-item {
+            background: #fdfdfd;
+            border: 1px solid #ddd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .list-item:hover {
+            background: #f1f8f6;
+            border-color: var(--primary-color);
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: none;
+            color: #ffcdd2;
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-decoration: underline;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .admin-tab-btn {
+            background: #e0e0e0;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .admin-tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .admin-pane {
+            display: none;
+        }
+
+        .admin-pane.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo_nezra3.jpeg" alt="شعار المبادرة" onerror="this.onerror=null; this.src='https://via.placeholder.com/55/1b5e20/ffffff?text=Green';">
+            <h1> فكر صح ... تكسب صح </h1>
+        </div>
+        <span style="font-size: 0.85rem; color: #666; font-weight: bold;">الوادي الجديد</span>
+    </header>
+
+    <nav>
+        <button class="active" onclick="switchView('citizen-view', this)">المواطن</button>
+        <button onclick="switchView('merchant-view', this)">التاجر</button>
+        <button onclick="switchView('admin-view', this)">الإدارة</button>
+    </nav>
+
+    <div class="container">
+
+        <!-- واجهة المواطن -->
+        <section id="citizen-view" class="view-section active">
+            
+            <div id="citizen-login" style="text-align: center;">
+                <img class="banner-img" src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&auto=format&fit=crop&q=80" alt="إعادة التدوير">
+                <h3 style="color: var(--primary-color);">تسجيل دخول المواطن</h3>
+                <p style="font-size: 0.9rem; color: #666;">أدخل بريدك الإلكتروني ورقم هاتفك المسجلين لدى الإدارة</p>
+                <form onsubmit="loginCitizen(event)">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="cit-email" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="cit-phone" placeholder="010XXXXXXXX" required>
+                    </div>
+                    <button type="submit" class="btn-submit">عرض حسابي والكارت</button>
+                </form>
+            </div>
+
+            <div id="citizen-dashboard" style="display: none;">
+                
+                <div class="digital-card">
+                    <div class="card-header">
+                        <span style="font-size: 0.9rem; font-weight: bold;">بطاقة عضوية - من بيتك كسبان</span>
+                        <span id="display-tier" style="background: var(--accent-color); color: #000; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold;">عادي 🟢</span>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3 id="display-name" style="margin: 0 0 5px 0; font-size: 1.1rem;">-</h3>
+                            <p id="display-phone" style="margin: 0; font-size: 0.85rem; opacity: 0.9;">-</p>
+                        </div>
+                        <img id="qr-img" class="qr-code" src="" alt="QR Code">
+                    </div>
+                    <div class="points-box">
+                        <small style="color: #ddd;">رصيد النقاط المتاح</small>
+                        <h2 id="display-points">0 نقطة</h2>
+                    </div>
+                    <button class="logout-btn" onclick="logoutCitizen()">تسجيل خروج</button>
+                </div>
+
+                <h3>المحلات والشركاء المتعاقد معهم 🛒</h3>
+                <div class="partner-grid" id="partners-container">
+                    <!-- يتم تعبئتها ديناميكياً -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- واجهة التاجر -->
+        <section id="merchant-view" class="view-section">
+            <h3 style="color: var(--primary-color);">بوابة التاجر - خصم النقاط</h3>
+            <form onsubmit="handleMerchantTransaction(event)">
+                <div class="form-group">
+                    <label>اختر المحل الخاص بك</label>
+                    <select id="merchant-select" required>
+                        <option value="">اختر المحل...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>كلمة السر الخاصة بالمحل</label>
+                    <input type="password" id="merchant-pass" placeholder="أدخل كلمة السر" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتف المواطن</label>
+                    <input type="tel" id="merchant-cit-phone" placeholder="010XXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>عدد النقاط المراد خصمها</label>
+                    <input type="number" id="merchant-points" placeholder="مثال: 20" required>
+                </div>
+                <button type="submit" class="btn-submit" style="background-color: #c62828;">تأكيد خصم النقاط</button>
+            </form>
+        </section>
+
+        <!-- واجهة الإدارة -->
+        <section id="admin-view" class="view-section">
+            <h3 style="color: var(--primary-color);">لوحة تحكم الإدارة</h3>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" onclick="switchAdminTab('add-points', this)">إضافة نقاط</button>
+                <button class="admin-tab-btn" onclick="switchAdminTab('add-citizen', this)">تسجيل مواطن</button>
+                <button class="admin-tab-btn" onclick="switchAdminTab('add-merchant', this)">إضافة تاجر</button>
+                <button class="admin-tab-btn" onclick="switchAdminTab('directories', this)">السجلات والدلائل</button>
+            </div>
+
+            <!-- 1. إضافة نقاط لمواطن -->
+            <div id="pane-add-points" class="admin-pane active">
+                <form onsubmit="handleAdminTransaction(event)">
+                    <div class="form-group">
+                        <label>رقم هاتف المواطن</label>
+                        <input type="tel" id="admin-cit-phone" placeholder="010XXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الخامة المُسلمة</label>
+                        <select id="material-type" onchange="calculatePoints()" required>
+                            <option value="10">بلاستيك (10 نقاط / كجم)</option>
+                            <option value="8">كرتون وورق (8 نقاط / كجم)</option>
+                            <option value="15">كانز ومعدن (15 نقاط / كجم)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الوزن بالكيلوجرام (KGs)</label>
+                        <input type="number" step="0.1" id="weight-input" placeholder="مثال: 2.5" oninput="calculatePoints()" required>
+                    </div>
+                    <div style="background: #e8f5e9; padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 15px;">
+                        <strong>النقاط المحسوبة: </strong>
+                        <span id="calculated-points" style="color: var(--primary-color); font-size: 1.2rem; font-weight: bold;">0</span> نقطة
+                    </div>
+                    <button type="submit" class="btn-submit">إضافة النقاط للمواطن</button>
+                </form>
+            </div>
+
+            <!-- 2. تسجيل مواطن جديد -->
+            <div id="pane-add-citizen" class="admin-pane">
+                <form onsubmit="registerNewCitizen(event)">
+                    <div class="form-group">
+                        <label>اسم المواطن الثلاثي</label>
+                        <input type="text" id="new-cit-name" placeholder="محمد أحمد علي" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="new-cit-email" placeholder="citizen@mail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف (الأساسي)</label>
+                        <input type="tel" id="new-cit-phone" placeholder="010XXXXXXXX" required>
+                    </div>
+                    <button type="submit" class="btn-submit">إضافة وحفظ المواطن</button>
+                </form>
+            </div>
+
+            <!-- 3. إضافة تاجر جديد -->
+            <div id="pane-add-merchant" class="admin-pane">
+                <form onsubmit="registerNewMerchant(event)">
+                    <div class="form-group">
+                        <label>اسم المحل / الشريك</label>
+                        <input type="text" id="new-mer-name" placeholder="مثال: مكتبة النور" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع النشاط</label>
+                        <input type="text" id="new-mer-cat" placeholder="مثال: مكتبة / كافيه / مفروشات" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تفاصيل العرض للعملاء</label>
+                        <input type="text" id="new-mer-offer" placeholder="مثال: خصم 10% مقابل 30 نقطة" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة السر الخاصة بالتاجر</label>
+                        <input type="password" id="new-mer-pass" placeholder="كلمة سر مخصصة للخصم" required>
+                    </div>
+                    <button type="submit" class="btn-submit">إضافة التاجر والتعاقد</button>
+                </form>
+            </div>
+
+            <!-- 4. السجلات والدلائل -->
+            <div id="pane-directories" class="admin-pane">
+                <h4>قائمة المواطنين المسجلين (<span id="count-citizens">0</span>)</h4>
+                <ul id="admin-citizens-list" class="list-group"></ul>
+
+                <h4 style="margin-top: 20px;">قائمة التجار والشركاء (<span id="count-merchants">0</span>)</h4>
+                <ul id="admin-merchants-list" class="list-group"></ul>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- نافذة منبثقة بسيطة لتفاصيل المستخدم/التاجر -->
+    <div id="details-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:2000; justify-content:center; align-items:center;">
+        <div style="background:white; padding:25px; border-radius:12px; width:90%; max-width:400px; text-align:right;">
+            <h3 id="modal-title" style="color:var(--primary-color); margin-top:0;">التفاصيل</h3>
+            <p id="modal-content"></p>
+            <button onclick="closeModal()" class="btn-submit" style="background:#666; margin-top:10px;">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // التهيئة الأولية لـ LocalStorage إن لم تكن موجودة
+        if (!localStorage.getItem('green_citizens')) {
+            localStorage.setItem('green_citizens', JSON.stringify([]));
+        }
+        if (!localStorage.getItem('green_merchants')) {
+            // التجار الافتراضيون الأربعة المطلوبون
+            const defaultMerchants = [
+                { name: 'بوتيك ناني', category: 'مفروشات', offer: 'خصم 10% عند استبدال 40 نقطة', pass: '1234' },
+                { name: 'Flavour', category: 'كافيه', offer: 'مشروب مجاني عند استبدال 30 نقطة', pass: '1234' },
+                { name: 'مكتبة STEM', category: 'مكتبة', offer: 'خصم 15% على الأدوات المدرسية', pass: '1234' },
+                { name: 'محل الصياد', category: 'محل تجاري', offer: 'خصم خاص لحاملي الكارت الفضي والذهبي', pass: '1234' }
+            ];
+            localStorage.setItem('green_merchants', JSON.stringify(defaultMerchants));
+        }
+
+        let currentLoggedInCitizen = null;
+
+        function switchView(viewId, btn) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            btn.classList.add('active');
+
+            if (viewId === 'merchant-view') loadMerchantDropdown();
+            if (viewId === 'admin-view') loadAdminDirectories();
+        }
+
+        function switchAdminTab(paneId, btn) {
+            document.querySelectorAll('.admin-pane').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('pane-' + paneId).classList.add('active');
+            btn.classList.add('active');
+            if (paneId === 'directories') loadAdminDirectories();
+        }
+
+        // تسجيل دخول المواطن
+        function loginCitizen(e) {
+            e.preventDefault();
+            const email = document.getElementById('cit-email').value.trim();
+            const phone = document.getElementById('cit-phone').value.trim();
+
+            let citizens = JSON.parse(localStorage.getItem('green_citizens')) || [];
+            let citizen = citizens.find(c => c.email === email && c.phone === phone);
+
+            if (!citizen) {
+                alert("عذراً، هذا البريد ورقم الهاتف غير مسجلين لدى الإدارة. برجاء التواصل مع فريق المبادرة لتسجيلك.");
+                return;
+            }
+
+            currentLoggedInCitizen = citizen;
+            updateCitizenUI();
+
+            document.getElementById('citizen-login').style.display = 'none';
+            document.getElementById('citizen-dashboard').style.display = 'block';
+        }
+
+        function updateCitizenUI() {
+            if (!currentLoggedInCitizen) return;
+            document.getElementById('display-name').innerText = currentLoggedInCitizen.name;
+            document.getElementById('display-phone').innerText = "هاتف: " + currentLoggedInCitizen.phone;
+            document.getElementById('display-points').innerText = (currentLoggedInCitizen.points || 0) + " نقطة";
+
+            // تحديد مستوى الكارت بناءً على النقاط
+            let pts = currentLoggedInCitizen.points || 0;
+            let tier = "عادي 🟢";
+            if (pts > 100 && pts <= 300) tier = "فضي 🥈";
+            else if (pts > 300) tier = "ذهبي 🥇";
+            document.getElementById('display-tier').innerText = tier;
+
+            document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${currentLoggedInCitizen.phone}`;
+            loadPartnersList();
+        }
+
+        function logoutCitizen() {
+            currentLoggedInCitizen = null;
+            document.getElementById('citizen-login').style.display = 'block';
+            document.getElementById('citizen-dashboard').style.display = 'none';
+            document.getElementById('cit-email').value = '';
+            document.getElementById('cit-phone').value = '';
+        }
+
+        // تحميل الشركاء في واجهة المواطن
+        function loadPartnersList() {
+            const container = document.getElementById('partners-container');
+            const merchants = JSON.parse(localStorage.getItem('green_merchants')) || [];
+            container.innerHTML = '';
+            merchants.forEach(m => {
+                container.innerHTML += `
+                    <div class="partner-card">
+                        <span>${m.category}</span>
+                        <h4>${m.name}</h4>
+                        <p>${m.offer}</p>
+                    </div>
+                `;
+            });
+        }
+
+        // تحميل قائمة المحلات للتاجر
+        function loadMerchantDropdown() {
+            const select = document.getElementById('merchant-select');
+            const merchants = JSON.parse(localStorage.getItem('green_merchants')) || [];
+            select.innerHTML = '<option value="">اختر المحل الخاص بك...</option>';
+            merchants.forEach(m => {
+                select.innerHTML += `<option value="${m.name}">${m.name} (${m.category})</option>`;
+            });
+        }
+
+        // حاسبة النقاط بالوزن
+        function calculatePoints() {
+            const rate = parseFloat(document.getElementById('material-type').value) || 0;
+            const weight = parseFloat(document.getElementById('weight-input').value) || 0;
+            const total = Math.round(rate * weight);
+            document.getElementById('calculated-points').innerText = total;
+        }
+
+        // إضافة نقاط بواسطة الإدارة
+        function handleAdminTransaction(e) {
+            e.preventDefault();
+            const phone = document.getElementById('admin-cit-phone').value.trim();
+            const ptsToAdd = parseInt(document.getElementById('calculated-points').innerText) || 0;
+
+            let citizens = JSON.parse(localStorage.getItem('green_citizens')) || [];
+            let citizen = citizens.find(c => c.phone === phone);
+
+            if (!citizen) {
+                alert("رقم الهاتف غير موجود في قاعدة بيانات المواطنين المسجلين!");
+                return;
+            }
+
+            citizen.points = (citizen.points || 0) + ptsToAdd;
+            localStorage.setItem('green_citizens', JSON.stringify(citizens));
+
+            if (currentLoggedInCitizen && currentLoggedInCitizen.phone === phone) {
+                currentLoggedInCitizen = citizen;
+                updateCitizenUI();
+            }
+
+            alert(`تمت إضافة ${ptsToAdd} نقطة بنجاح إلى حساب المواطن (${citizen.name})!`);
+            e.target.reset();
+            document.getElementById('calculated-points').innerText = "0";
+        }
+
+        // خصم نقاط بواسطة التاجر
+        function handleMerchantTransaction(e) {
+            e.preventDefault();
+            const merchantName = document.getElementById('merchant-select').value;
+            const pass = document.getElementById('merchant-pass').value.trim();
+            const phone = document.getElementById('merchant-cit-phone').value.trim();
+            const ptsToDeduct = parseInt(document.getElementById('merchant-points').value) || 0;
+
+            const merchants = JSON.parse(localStorage.getItem('green_merchants')) || [];
+            const merchant = merchants.find(m => m.name === merchantName);
+
+            if (!merchant || merchant.pass !== pass) {
+                alert("كلمة السر الخاصة بالمحل غير صحيحة!");
+                return;
+            }
+
+            let citizens = JSON.parse(localStorage.getItem('green_citizens')) || [];
+            let citizen = citizens.find(c => c.phone === phone);
+
+            if (!citizen) {
+                alert("رقم هاتف المواطن غير مسجل في النظام!");
+                return;
+            }
+
+            if ((citizen.points || 0) < ptsToDeduct) {
+                alert("رصيد نقاط المواطن غير كافٍ لإتمام عملية الخصم!");
+                return;
+            }
+
+            citizen.points -= ptsToDeduct;
+            localStorage.setItem('green_citizens', JSON.stringify(citizens));
+
+            if (currentLoggedInCitizen && currentLoggedInCitizen.phone === phone) {
+                currentLoggedInCitizen = citizen;
+                updateCitizenUI();
+            }
+
+            alert(`تم خصم ${ptsToDeduct} نقطة بنجاح بواسطة (${merchantName}). الرصيد المتبقي: ${citizen.points} نقطة.`);
+            e.target.reset();
+        }
+
+        // تسجيل مواطن جديد بواسطة الإدارة
+        function registerNewCitizen(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-cit-name').value.trim();
+            const email = document.getElementById('new-cit-email').value.trim();
+            const phone = document.getElementById('new-cit-phone').value.trim();
+
+            let citizens = JSON.parse(localStorage.getItem('green_citizens')) || [];
+            if (citizens.some(c => c.phone === phone)) {
+                alert("رقم الهاتف مسجل مسبقاً لمواطن آخر!");
+                return;
+            }
+
+            citizens.push({ name, email, phone, points: 0 });
+            localStorage.setItem('green_citizens', JSON.stringify(citizens));
+
+            alert(`تم تسجیل المواطن (${name}) بنجاح وأصبح بإمكانه تسجيل الدخول الآن!`);
+            e.target.reset();
+            loadAdminDirectories();
+        }
+
+        // إضافة تاجر جديد بواسطة الإدارة
+        function registerNewMerchant(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-mer-name').value.trim();
+            const category = document.getElementById('new-mer-cat').value.trim();
+            const offer = document.getElementById('new-mer-offer').value.trim();
+            const pass = document.getElementById('new-mer-pass').value.trim();
+
+            let merchants = JSON.parse(localStorage.getItem('green_merchants')) || [];
+            if (merchants.some(m => m.name === name)) {
+                alert("هذا المحل مسجل مسبقاً!");
+                return;
+            }
+
+            merchants.push({ name, category, offer, pass });
+            localStorage.setItem('green_merchants', JSON.stringify(merchants));
+
+            alert(`تمت إضافة الشريك (${name}) بنجاح وعرضه في قائمة الشركاء!`);
+            e.target.reset();
+            loadAdminDirectories();
+        }
+
+        // عرض السجلات في الإدارة
+        function loadAdminDirectories() {
+            const citizens = JSON.parse(localStorage.getItem('green_citizens')) || [];
+            const merchants = JSON.parse(localStorage.getItem('green_merchants')) || [];
+
+            document.getElementById('count-citizens').innerText = citizens.length;
+            document.getElementById('count-merchants').innerText = merchants.length;
+
+            const citList = document.getElementById('admin-citizens-list');
+            citList.innerHTML = citizens.length === 0 ? '<p style="color:#777; font-size:0.9rem;">لا يوجد مواطنون مسجلون بعد.</p>' : '';
+            citizens.forEach(c => {
+                citList.innerHTML += `
+                    <li class="list-item" onclick="showCitizenDetails('${c.phone}')">
+                        <div>
+                            <strong>${c.name}</strong><br>
+                            <small style="color:#666;">${c.phone} - ${c.email}</small>
+                        </div>
+                        <span style="background:#e8f5e9; color:var(--primary-color); padding:4px 10px; border-radius:12px; font-weight:bold; font-size:0.85rem;">${c.points || 0} نقطة</span>
+                    </li>
+                `;
+            });
+
+            const merList = document.getElementById('admin-merchants-list');
+            merList.innerHTML = '';
+            merchants.forEach(m => {
+                merList.innerHTML += `
+                    <li class="list-item" onclick="showMerchantDetails('${m.name}')">
+                        <div>
+                            <strong>${m.name}</strong> (${m.category})<br>
+                            <small style="color:#666;">العرض: ${m.offer}</small>
+                        </div>
+                        <span style="color:#c62828; font-size:0.85rem; text-decoration:underline;">عرض التفاصيل</span>
+                    </li>
+                `;
+            });
+        }
+
+        function showCitizenDetails(phone) {
+            let citizens = JSON.parse(localStorage.getItem('green_citizens')) || [];
+            let c = citizens.find(item => item.phone === phone);
+            if (c) {
+                document.getElementById('modal-title').innerText = "بيانات المواطن";
+                document.getElementById('modal-content').innerHTML = `
+                    <strong>الاسم:</strong> ${c.name}<br>
+                    <strong>البريد:</strong> ${c.email}<br>
+                    <strong>الهاتف:</strong> ${c.phone}<br>
+                    <strong>رصيد النقاط:</strong> ${c.points || 0} نقطة
+                `;
+                document.getElementById('details-modal').style.display = 'flex';
+            }
+        }
+
+        function showMerchantDetails(name) {
+            let merchants = JSON.parse(localStorage.getItem('green_merchants')) || [];
+            let m = merchants.find(item => item.name === name);
+            if (m) {
+                document.getElementById('modal-title').innerText = "بيانات التاجر / الشريك";
+                document.getElementById('modal-content').innerHTML = `
+                    <strong>اسم المحل:</strong> ${m.name}<br>
+                    <strong>النشاط:</strong> ${m.category}<br>
+                    <strong>العرض المقدم:</strong> ${m.offer}<br>
+                    <strong>كلمة السر:</strong> ${m.pass}
+                `;
+                document.getElementById('details-modal').style.display = 'flex';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('details-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
